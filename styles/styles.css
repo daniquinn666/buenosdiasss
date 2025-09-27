@@ -1,0 +1,101 @@
+/* Fondo general */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  /* Contenedor centrado */
+  .container {
+    text-align: center;
+    position: relative;
+  }
+  
+  /* Checkbox oculto */
+  #abrir {
+    display: none;
+  }
+  
+  /* Botón rosa degradado */
+  .btn {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4e8c, #ff80ab);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+  
+  /* Carta (oculta al inicio) */
+  .carta {
+    display: none;
+    background: white;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+  }
+  
+  .carta h1 {
+    margin-bottom: 20px;
+    color: #ff4e8c;
+  }
+  
+  .carta p {
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+  }
+  
+  /* Botón de volver */
+  .volver {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #ff80ab, #ff4e8c);
+  }
+  
+  /* Mostrar la carta cuando se active */
+  #abrir:checked ~ .btn {
+    display: none;
+  }
+  
+  #abrir:checked ~ .carta {
+    display: block;
+  }
+  
+  /* Animación */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsivo */
+  @media (max-width: 600px) {
+    .btn {
+      font-size: 16px;
+      padding: 12px 25px;
+    }
+    .carta {
+      width: 90%;
+      padding: 20px;
+    }
+    .carta p {
+      font-size: 16px;
+    }
+  }
+  
